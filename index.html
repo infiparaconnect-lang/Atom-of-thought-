@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AoT-CORE | Knowledge Workbench</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Permanent+Marker&family=Rock+Salt&family=Special+Elite&family=Patrick+Hand&display=swap');
+      
+      :root {
+        --mat-green: #0A4A36;
+        --mat-grid-light: rgba(255, 255, 255, 0.15);
+        --mat-grid-heavy: rgba(255, 255, 255, 0.3);
+      }
+
+      body {
+        background-color: var(--mat-green);
+        /* Realistic Cutting Mat Grid Pattern */
+        background-image: 
+          linear-gradient(var(--mat-grid-heavy) 1px, transparent 1px),
+          linear-gradient(90deg, var(--mat-grid-heavy) 1px, transparent 1px),
+          linear-gradient(var(--mat-grid-light) 1px, transparent 1px),
+          linear-gradient(90deg, var(--mat-grid-light) 1px, transparent 1px);
+        background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+        background-position: center top;
+        color: #1a1a1a;
+        font-family: 'Outfit', sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* --- SCRAPBOOK UTILITIES --- */
+      
+      /* Masonry Layout */
+      .masonry-columns {
+        column-count: 1;
+        column-gap: 2rem;
+      }
+      @media (min-width: 768px) {
+        .masonry-columns {
+          column-count: 2;
+        }
+      }
+      @media (min-width: 1280px) {
+        .masonry-columns {
+          column-count: 3;
+        }
+      }
+      
+      .masonry-item {
+        break-inside: avoid;
+        margin-bottom: 2rem;
+      }
+
+      /* Marker Highlight Effect */
+      .marker-highlight {
+        background: linear-gradient(100deg, rgba(255, 245, 157, 0) 0%, rgba(255, 245, 157, 0.8) 10%, rgba(255, 245, 157, 1) 40%, rgba(255, 245, 157, 0.8) 90%, rgba(255, 245, 157, 0) 100%);
+        padding: 0 0.2em;
+        border-radius: 0.2em;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+
+      /* Tape Effect */
+      .tape-top {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-2deg);
+        width: 120px;
+        height: 35px;
+        background-color: rgba(255, 255, 255, 0.4);
+        border-left: 2px dashed rgba(0,0,0,0.1);
+        border-right: 2px dashed rgba(0,0,0,0.1);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        z-index: 20;
+        backdrop-filter: blur(2px);
+      }
+      
+      /* Paper Shadows */
+      .paper-shadow {
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2), 0 6px 6px rgba(0,0,0,0.23);
+      }
+      
+      .polaroid-shadow {
+        box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+      }
+
+      /* Fonts */
+      .font-hand {
+        font-family: 'Permanent Marker', cursive;
+      }
+      .font-ransom {
+        font-family: 'Rock Salt', cursive;
+      }
+      .font-typewriter {
+        font-family: 'Special Elite', monospace;
+      }
+      .font-note {
+        font-family: 'Patrick Hand', cursive;
+      }
+
+      /* Animation Extras */
+      @keyframes wiggle {
+        0%, 100% { transform: translate(-50%, 0) rotate(0deg); }
+        25% { transform: translate(-50%, 0) rotate(-10deg); }
+        75% { transform: translate(-50%, 0) rotate(10deg); }
+      }
+      
+      .hover-wiggle:hover {
+        animation: wiggle 0.4s ease-in-out;
+      }
+
+      /* Markdown Styling */
+      .prose-custom h1 { 
+        font-family: 'Outfit', sans-serif; 
+        font-weight: 900; 
+        color: #000; 
+        text-transform: uppercase; 
+        border-bottom: 3px solid #000;
+        padding-bottom: 0.2rem;
+        margin-bottom: 0.5rem;
+      }
+      .prose-custom h2 { 
+        font-family: 'Permanent Marker', cursive;
+        color: #c0392b;
+        font-size: 1.4rem;
+        margin-top: 1rem;
+        margin-bottom: 0.5rem;
+      }
+      .prose-custom h3 { 
+        font-weight: 800;
+        font-family: 'Special Elite', monospace;
+        background: transparent;
+        text-decoration: underline;
+        text-decoration-style: double;
+        text-decoration-color: #f39c12;
+        margin-top: 1rem;
+        margin-bottom: 0.25rem;
+        font-size: 1.1rem;
+        display: block;
+      }
+      .prose-custom p { margin-bottom: 0.8rem; line-height: 1.5; font-size: 0.95rem; }
+      .prose-custom strong { 
+        font-weight: 900; 
+        color: #000;
+      }
+      .prose-custom ul { list-style-type: none; padding-left: 0.5rem; }
+      .prose-custom li { 
+        margin-bottom: 0.25rem; 
+        position: relative; 
+        padding-left: 1.2rem;
+      }
+      .prose-custom li::before {
+        content: '•';
+        position: absolute;
+        left: 0;
+        color: #7f8c8d;
+        font-weight: bold;
+      }
+
+      /* Hide Scrollbar for clean look */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(0,0,0,0.2); 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #dfe6e9; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #b2bec3; 
+      }
+
+      @media print {
+        body { background: white; color: black; }
+        .no-print { display: none; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
